@@ -1,3 +1,3 @@
-import type { ServiceStatus } from "./Service";
+import type { ServiceOrder } from "./";
 
-export type Filter = "total" | ServiceStatus;
+export type Filter = "total" | ServiceOrder;
