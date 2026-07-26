@@ -12,35 +12,35 @@ interface FilterBarProps {
 export function FilterBar({ filter, setFilter, services }: FilterBarProps) {
     const {
         total,
-        abertas,
-        andamento,
-        finalizadas
+        open,
+        inProgress,
+        done
     } = useServiceStats(services);
 
     const buttons = [
         {
             label: "Todas",
-            value: "Total",
+            value: "total",
             color: "bg-sky-800",
             count: total
         },
         {
             label: "Abertas",
-            value: "Aberto",
+            value: "open",
             color: "bg-emerald-500",
-            count: abertas
+            count: open
         },
         {
             label: "Em andamento",
-            value: "Em andamento",
+            value: "in_progress",
             color: "bg-amber-500",
-            count: andamento
+            count: inProgress
         },
         {
             label: "Finalizadas",
-            value: "Finalizado",
+            value: "done",
             color: "bg-gray-500",
-            count: finalizadas
+            count: done
         }
     ] as const;
 

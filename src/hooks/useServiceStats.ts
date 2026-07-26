@@ -3,22 +3,22 @@ import type { Service } from "../types/Service";
 export function useServiceStats(services: Service[]) {
     const total = services.length;
 
-    const abertas = services.filter(
-        (service) => service.status === "Aberto"
+    const open = services.filter(
+        (service) => service.status === "open"
     ).length;
 
-    const andamento = services.filter(
-        (service) => service.status === "Em andamento"
+    const inProgress = services.filter(
+        (service) => service.status === "in_progress"
     ).length;
 
-    const finalizadas = services.filter(
-        (service) => service.status === "Finalizado"
+    const done = services.filter(
+        (service) => service.status === "done"
     ).length;
 
     return {
         total,
-        abertas,
-        andamento,
-        finalizadas
+        open,
+        inProgress,
+        done
     };
 }

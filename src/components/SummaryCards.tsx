@@ -11,9 +11,9 @@ interface SummaryCardsProps {
 export function SummaryCards({ services }: SummaryCardsProps) {
     const {
         total,
-        abertas,
-        andamento,
-        finalizadas
+        open,
+        inProgress,
+        done
     } = useServiceStats(services);
     
     const cards = [
@@ -24,17 +24,17 @@ export function SummaryCards({ services }: SummaryCardsProps) {
         },
         {
             title: "Abertas",
-            value: abertas,
+            value: open,
             colorClass: "text-emerald-500",
         },
         {
             title: "Em andamento",
-            value: andamento,
+            value: inProgress,
             colorClass: "text-amber-500",
         },
         {
             title: "Finalizadas",
-            value: finalizadas,
+            value: done,
             colorClass: "text-gray-500",
         },
     ];

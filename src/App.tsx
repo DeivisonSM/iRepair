@@ -11,7 +11,7 @@ import type { Filter } from "./types/Filter";
 
 export function App() {
   const [services, setServices] = useState<Service[]>([]);
-  const [filter, setFilter] = useState<Filter>("Total");
+  const [filter, setFilter] = useState<Filter>("total");
 
   const addService = (newService: Service) => {
     setServices((prevServices) => [...prevServices, newService]);
@@ -32,7 +32,7 @@ export function App() {
   };
 
   const filteredServices =
-    filter === "Total"
+    filter === "total"
       ? services
       : services.filter((service) => service.status === filter);
 

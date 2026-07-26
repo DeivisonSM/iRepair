@@ -10,7 +10,7 @@ export function NewServiceForm({ addService }: NewServiceFormProps) {
     const [client, setClient] = useState("");
     const [device, setDevice] = useState("");
     const [defect, setDefect] = useState("");
-    const [status, setStatus] = useState<ServiceStatus>("Aberto");
+    const [status, setStatus] = useState<ServiceStatus>("open");
 
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -27,7 +27,7 @@ export function NewServiceForm({ addService }: NewServiceFormProps) {
         setClient("");
         setDevice("");
         setDefect("");
-        setStatus("Aberto");
+        setStatus("open");
     }
 
     const inputClass = "w-full p-3 block text-sm rounded-xl outline-none bg-slate-50 border border-slate-200 text-slate-900 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors";

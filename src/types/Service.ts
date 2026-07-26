@@ -1,7 +1,4 @@
-export type ServiceStatus =
-  | "Aberto"
-  | "Em andamento"
-  | "Finalizado";
+export type ServiceStatus = 'open' | 'in_progress' | 'done';
 
 export interface Service {
   id: number;
