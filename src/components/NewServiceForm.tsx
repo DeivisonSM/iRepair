@@ -1,16 +1,16 @@
 import { useState } from "react";
 
-import type { Service, ServiceStatus } from "../types/Service";
+import type { ServiceOrder, ServiceOrderStatus } from "../types";
 
 interface NewServiceFormProps {
-    addService: (service: Service) => void;
+    addService: (service: ServiceOrder) => void;
 }
 
 export function NewServiceForm({ addService }: NewServiceFormProps) {
     const [client, setClient] = useState("");
     const [device, setDevice] = useState("");
     const [defect, setDefect] = useState("");
-    const [status, setStatus] = useState<ServiceStatus>("open");
+    const [status, setStatus] = useState<ServiceOrderStatus>("open");
 
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -18,9 +18,9 @@ export function NewServiceForm({ addService }: NewServiceFormProps) {
 
         addService({
             id: Date.now(),
-            client,
+            client_id,
             device,
-            defect,
+            issue,
             status,
         });
 
@@ -66,7 +66,7 @@ export function NewServiceForm({ addService }: NewServiceFormProps) {
                     />
                     <select
                         value={status}
-                        onChange={(e) => setStatus(e.target.value as ServiceStatus)}
+                        onChange={(e) => setStatus(e.target.value as ServiceOrderStatus)}
                         className={inputClass}
                         >
                         <option value="Aberto">Aberto</option>

@@ -1,9 +1,9 @@
-import type { Service, ServiceStatus } from "../types/Service";
+import type { ServiceOrder, ServiceOrderStatus } from "../types";
 
 interface ServiceCardProps {
-    service: Service;
+    service: ServiceOrder;
     onDelete: (id: number) => void;
-    onStatusChange: (id: number, status: ServiceStatus) => void;
+    onStatusChange: (id: number, status: ServiceOrderStatus) => void;
 }
 
 export function ServiceCard({ service, onDelete, onStatusChange }: ServiceCardProps) {
@@ -25,7 +25,7 @@ export function ServiceCard({ service, onDelete, onStatusChange }: ServiceCardPr
         <div className="h-full p-6 flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg transition-all duration-300">
             <div className="mb-4 flex justify-between items-start gap-4">
                 <h2 className="text-xl font-bold text-slate-800 line-clamp-1">
-                    {service.client}
+                    {service.client_id}
                 </h2>
 
                 <span className={`px-3 py-1 shrink-0 text-xs font-bold rounded-full border ${service.status === "open"
@@ -51,7 +51,7 @@ export function ServiceCard({ service, onDelete, onStatusChange }: ServiceCardPr
                     <span className="mb-0.5 block uppercase font-semibold text-slate-400  tracking-wide text-xs">
                         Defeito
                     </span>
-                    <span className="text-slate-800 line-clamp-1">{service.defect}</span>
+                    <span className="text-slate-800 line-clamp-1">{service.issue}</span>
                 </p>
             </div>
 

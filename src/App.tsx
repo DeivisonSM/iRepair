@@ -6,14 +6,13 @@ import { NewServiceForm } from "./components/NewServiceForm";
 import { FilterBar } from "./components/FilterBar";
 import { ServiceList } from "./components/ServiceList";
 
-import type { Service, ServiceStatus } from "./types/Service";
-import type { Filter } from "./types/Filter";
+import type { ServiceOrder, ServiceOrderStatus, Filter } from "./types";
 
 export function App() {
-  const [services, setServices] = useState<Service[]>([]);
+  const [services, setServices] = useState<ServiceOrder[]>([]);
   const [filter, setFilter] = useState<Filter>("total");
 
-  const addService = (newService: Service) => {
+  const addService = (newService: ServiceOrder) => {
     setServices((prevServices) => [...prevServices, newService]);
   };
 
@@ -23,7 +22,7 @@ export function App() {
     );
   };
 
-  const updateStatus = (id: number, status: ServiceStatus) => {
+  const updateStatus = (id: number, status: ServiceOrderStatus) => {
     setServices((prevServices) =>
       prevServices.map((service) =>
         service.id === id ? { ...service, status } : service

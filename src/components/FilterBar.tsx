@@ -1,12 +1,11 @@
-import type { Filter } from "../types/Filter";
-import type { Service } from "../types/Service";
+import type { ServiceOrder, Filter } from "../types";
 
 import { useServiceStats } from "../hooks/useServiceStats";
 
 interface FilterBarProps {
     filter: Filter;
     setFilter: React.Dispatch<React.SetStateAction<Filter>>;
-    services: Service[];
+    services: ServiceOrder[];
 }
 
 export function FilterBar({ filter, setFilter, services }: FilterBarProps) {

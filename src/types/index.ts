@@ -1,3 +1,3 @@
 export * from './client';
 export * from './serviceOrder';
-export * from './filter.ts';
+export * from './filter';

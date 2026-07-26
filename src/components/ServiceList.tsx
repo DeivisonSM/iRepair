@@ -1,10 +1,10 @@
 import { ServiceCard } from "./ServiceCard";
-import type { Service, ServiceStatus } from "../types/Service";
+import type { ServiceOrder, ServiceOrderStatus } from "../types";
 
 interface ServiceListProps {
-    services: Service[];
+    services: ServiceOrder[];
     onDelete: (id: number) => void;
-    onStatusChange: (id: number, status: ServiceStatus) => void;
+    onStatusChange: (id: number, status: ServiceOrderStatus) => void;
 }
 
 export function ServiceList({ services, onDelete, onStatusChange }: ServiceListProps) {

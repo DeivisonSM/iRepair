@@ -2,10 +2,10 @@ import { SummaryCard } from "./SummaryCard";
 
 import { useServiceStats } from "../hooks/useServiceStats";
 
-import type { Service } from "../types/Service";
+import type { ServiceOrder } from "../types";
 
 interface SummaryCardsProps {
-    services: Service[];
+    services: ServiceOrder[];
 }
 
 export function SummaryCards({ services }: SummaryCardsProps) {
