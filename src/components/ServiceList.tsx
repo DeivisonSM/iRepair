@@ -1,13 +1,21 @@
 import { ServiceCard } from "./ServiceCard";
-import type { ServiceOrder, ServiceOrderStatus } from "../types";
+import type { ServiceOrder, ServiceOrderStatus, Client } from "../types";
 
 interface ServiceListProps {
     services: ServiceOrder[];
+    clients: Client[];
     onDelete: (id: number) => void;
     onStatusChange: (id: number, status: ServiceOrderStatus) => void;
 }
 
-export function ServiceList({ services, onDelete, onStatusChange }: ServiceListProps) {
+export function ServiceList({ services, clients, onDelete, onStatusChange }: ServiceListProps) {
+    function getClientName(clientId: number) {
+        const client = clients.find(
+            client => client.id === clientId
+        );
+
+        return (client != null && client.name != null) ? client.name : "Cliente não encontrado";
+    }
 
     return (
         <div className="mt-6 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
@@ -21,6 +29,7 @@ export function ServiceList({ services, onDelete, onStatusChange }: ServiceListP
                         <ServiceCard
                             key={service.id}
                             service={service}
+                            clientName={getClientName(service.client_id)}
                             onDelete={onDelete}
                             onStatusChange={onStatusChange}
                         />
