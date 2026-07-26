@@ -12,7 +12,7 @@ export async function createServiceOrder( data: CreateServiceOrderData): Promise
 }
 
 export async function updateServiceOrder(id: number, data: CreateServiceOrderData): Promise<ServiceOrder> {
-  const response = await api.put<ServiceOrder>(`/service-orders/${id}`, {data});
+  const response = await api.put<ServiceOrder>(`/service-orders/${id}`, data);
   return response.data;
 }
 

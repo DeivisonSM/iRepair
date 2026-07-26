@@ -20,7 +20,7 @@ export function NewServiceForm({ clients, isSubmitting, onSubmit }: NewServiceFo
         if (!clientId || !device.trim() || !issue.trim()) return;
 
         await onSubmit({
-            client_id: Number(clientId),
+            clientId: Number(clientId),
             device,
             issue,
             status

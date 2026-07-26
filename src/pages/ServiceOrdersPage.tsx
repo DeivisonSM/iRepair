@@ -70,7 +70,7 @@ export function ServiceOrdersPage() {
 
       const updatedService = await updateServiceOrder(id,
         {
-          client_id: currentService.client_id,
+          clientId: currentService.client_id,
           device: currentService.device,
           issue: currentService.issue,
           status
