@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import { MainLayout } from "./layouts/MainLayout";
 
-import { DashboardPage } from "./pages/DashboardPage";
-import { ClientsPage } from "./pages/ClientsPage";
-import { ServiceOrdersPage } from "./pages/ServiceOrdersPage";
-import { Route404Page } from "./pages/Route404Page";
+import { DashboardPage } from "./pages/DashboardPage.tsx";
+import { ClientsPage } from "./pages/ClientsPage.tsx";
+import { ServiceOrdersPage } from "./pages/ServiceOrdersPage.tsx";
+import { Route404Page } from "./pages/Route404Page.tsx";
 
 export function App() {
   return (
