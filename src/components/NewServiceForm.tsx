@@ -14,7 +14,7 @@ export function NewServiceForm({ clients, isSubmitting, onSubmit }: NewServiceFo
     const [issue, setIssue] = useState("");
     const [status, setStatus] = useState<ServiceOrderStatus>("open");
 
-    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    async function handleSubmit (e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
 
         if (!clientId || !device.trim() || !issue.trim()) return;
@@ -71,6 +71,7 @@ export function NewServiceForm({ clients, isSubmitting, onSubmit }: NewServiceFo
                         className={inputClass}
                         required
                     />
+
                     <input
                         type="text"
                         placeholder="Defeito relatado"
@@ -79,6 +80,7 @@ export function NewServiceForm({ clients, isSubmitting, onSubmit }: NewServiceFo
                         className={inputClass}
                         required
                     />
+
                     <select
                         value={status}
                         onChange={(e) => setStatus(e.target.value as ServiceOrderStatus)}
@@ -93,6 +95,7 @@ export function NewServiceForm({ clients, isSubmitting, onSubmit }: NewServiceFo
                 <div className="pt-2 flex justify-end">
                     <button
                         type="submit"
+                        disabled={isSubmitting}
                         className="w-full md:w-auto px-8 py-3 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-semibold shadow-sm shadow-blue-200 transition-colors cursor-pointer"
                     >
                         {isSubmitting
