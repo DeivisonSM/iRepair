@@ -1,52 +1,29 @@
 import { NavLink } from "react-router";
 
 export function Sidebar() {
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `flex items-center gap-2.5 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 ${
+      isActive
+        ? "bg-sky-700 text-white shadow-md shadow-sky-900/10"
+        : "text-slate-600 hover:bg-sky-50 hover:text-sky-800"
+    }`;
+
   return (
-    <aside className="w-64 h-fit p-5 bg-white rounded-2xl shadow-sm border border-slate-200">
-      <h2 className="mb-6 text-lg font-bold text-slate-700">
-        Menu
-      </h2>
+    <nav className="flex flex-wrap items-center gap-2 p-2 bg-white rounded-2xl shadow-sm border border-slate-200 w-fit">
+      <NavLink to="/" className={navLinkClass}>
+        <span className="text-lg">📊</span>
+        Dashboard
+      </NavLink>
 
-      <nav className="flex flex-col gap-2">
-        <NavLink
-          to="/"
-          className={({ isActive }) =>
-            `rounded-xl px-4 py-3 font-medium transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "text-slate-700 hover:bg-sky-100 hover:text-sky-700"
-            }`
-          }
-        >
-          📊 Dashboard
-        </NavLink>
+      <NavLink to="/clients" className={navLinkClass}>
+        <span className="text-lg">👥</span>
+        Clientes
+      </NavLink>
 
-        <NavLink
-          to="/clients"
-          className={({ isActive }) =>
-            `rounded-xl px-4 py-3 font-medium transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "text-slate-700 hover:bg-sky-100 hover:text-sky-700"
-            }`
-          }
-        >
-          👥 Clientes
-        </NavLink>
-
-        <NavLink
-          to="/service-orders"
-          className={({ isActive }) =>
-            `rounded-xl px-4 py-3 font-medium transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "text-slate-700 hover:bg-sky-100 hover:text-sky-700"
-            }`
-          }
-        >
-          🛠️ Ordens de Serviço
-        </NavLink>
-      </nav>
-    </aside>
+      <NavLink to="/service-orders" className={navLinkClass}>
+        <span className="text-lg">🛠️</span>
+        Ordens de Serviço
+      </NavLink>
+    </nav>
   );
 }
