@@ -1,6 +1,6 @@
-import type { Service } from "../types/Service";
+import type { ServiceOrder } from "../types";
 
-export function useServiceStats(services: Service[]) {
+export function useServiceStats(services: ServiceOrder[]) {
     const total = services.length;
 
     const open = services.filter(
