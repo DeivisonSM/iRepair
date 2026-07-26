@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 
+import { Loading } from "../components/Loading";
+import { ErrorMessage } from "../components/ErrorMessage";
 import { SummaryCards } from "../components/SummaryCards";
 
 import { api } from "../services/api";
@@ -34,13 +36,9 @@ export function DashboardPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex justify-center p-12">
-          <span className="text-sky-900 font-semibold animate-pulse">Carregando métricas...</span>
-        </div>
+        <Loading message="Carregando métricas..." />
       ) : error ? (
-        <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-200">
-          {error}
-        </div>
+        <ErrorMessage message={error} />
       ) : (
         <SummaryCards services={services} />
       )}
