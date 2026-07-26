@@ -30,13 +30,15 @@ export function ServiceCard({ service, clientName, onDelete, onStatusChange }: S
                 </h2>
 
                 <span className={`px-3 py-1 shrink-0 text-xs font-bold rounded-full border ${service.status === "open"
-                        ? "bg-emerald-100 text-emerald-700 border-emerald-200"
-                        : service.status === "in_progress"
+                    ? "bg-emerald-100 text-emerald-700 border-emerald-200"
+                    : service.status === "in_progress"
                         ? "bg-amber-100 text-amber-700 border-amber-200"
                         : "bg-gray-100 text-gray-700 border-gray-200"
                     }`}
                 >
-                    {service.status}
+                    {service.status === "open" && "Aberto"}
+                    {service.status === "in_progress" && "Em andamento"}
+                    {service.status === "done" && "Finalizado"}
                 </span>
             </div>
 
