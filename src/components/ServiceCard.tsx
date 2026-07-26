@@ -2,11 +2,12 @@ import type { ServiceOrder, ServiceOrderStatus } from "../types";
 
 interface ServiceCardProps {
     service: ServiceOrder;
+    clientName: string;
     onDelete: (id: number) => void;
     onStatusChange: (id: number, status: ServiceOrderStatus) => void;
 }
 
-export function ServiceCard({ service, onDelete, onStatusChange }: ServiceCardProps) {
+export function ServiceCard({ service, clientName, onDelete, onStatusChange }: ServiceCardProps) {
     const nextStatus = () => {
         if (service.status === "open") {
             onStatusChange(service.id, "in_progress");
@@ -25,7 +26,7 @@ export function ServiceCard({ service, onDelete, onStatusChange }: ServiceCardPr
         <div className="h-full p-6 flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg transition-all duration-300">
             <div className="mb-4 flex justify-between items-start gap-4">
                 <h2 className="text-xl font-bold text-slate-800 line-clamp-1">
-                    {service.client_id}
+                    {clientName}
                 </h2>
 
                 <span className={`px-3 py-1 shrink-0 text-xs font-bold rounded-full border ${service.status === "open"
