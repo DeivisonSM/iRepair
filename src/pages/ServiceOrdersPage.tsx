@@ -6,7 +6,7 @@ import { ServiceList } from "../components/ServiceList";
 import { Loading } from "../components/Loading";
 import { ErrorMessage } from "../components/ErrorMessage";
 
-import { getAllServiceOrders, createServiceOrder, deleteServiceOrder } from "../services/serviceOrderService";
+import { getAllServiceOrders, createServiceOrder, updateServiceOrder, deleteServiceOrder } from "../services/serviceOrderService";
 
 import { getAllClients } from "../services/clientService";
 
@@ -62,10 +62,28 @@ export function ServiceOrdersPage() {
     }
   }
 
-  function handleStatusChange(id: number, status: ServiceOrderStatus) {
-    setServices((prev) =>
-      prev.map(service => service.id === id ? { ...service, status } : service)
-    );
+  async function handleStatusChange(id: number, status: ServiceOrderStatus) {
+    try {
+      const currentService = services.find(service => service.id === id);
+
+      if (!currentService) return;
+
+      const updatedService = await updateServiceOrder(id,
+        {
+          client_id: currentService.client_id,
+          device: currentService.device,
+          issue: currentService.issue,
+          status
+        }
+      );
+
+      setServices((prev) =>
+        prev.map(service => service.id === id ? updatedService : service)
+      );
+    } catch (err) {
+      console.error("Erro ao atualizar OS:", err);
+      setError("Não foi possível atualizar a ordem de serviço.");
+    }
   }
 
   const filteredServices = filter === "total"
