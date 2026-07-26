@@ -1,32 +1,34 @@
 import { useState } from "react";
 
-import type { ServiceOrder, ServiceOrderStatus } from "../types";
+import type { Client, CreateServiceOrderData, ServiceOrderStatus } from "../types";
 
 interface NewServiceFormProps {
-    addService: (service: ServiceOrder) => void;
+    clients: Client[];
+    isSubmitting: boolean;
+    onSubmit: (data: CreateServiceOrderData) => Promise<void>;
 }
 
-export function NewServiceForm({ addService }: NewServiceFormProps) {
-    const [client, setClient] = useState("");
+export function NewServiceForm({ clients, isSubmitting, onSubmit }: NewServiceFormProps) {
+    const [clientId, setClientId] = useState("");
     const [device, setDevice] = useState("");
-    const [defect, setDefect] = useState("");
+    const [issue, setIssue] = useState("");
     const [status, setStatus] = useState<ServiceOrderStatus>("open");
 
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (!client.trim() || !device.trim() || !defect.trim()) return;
 
-        addService({
-            id: Date.now(),
-            client_id,
+        if (!clientId || !device.trim() || !issue.trim()) return;
+
+        await onSubmit({
+            client_id: Number(clientId),
             device,
             issue,
-            status,
+            status
         });
 
-        setClient("");
+        setClientId("");
         setDevice("");
-        setDefect("");
+        setIssue("");
         setStatus("open");
     }
 
@@ -40,17 +42,30 @@ export function NewServiceForm({ addService }: NewServiceFormProps) {
 
             <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid gap-5 grid-cols-1 md:grid-cols-2">
-                    <input
-                        type="text"
-                        placeholder="Nome do Cliente"
-                        value={client}
-                        onChange={(e) => setClient(e.target.value)}
-                        className={inputClass}
+
+                    <select
                         required
-                    />
+                        value={clientId}
+                        onChange={(e) => setClientId(e.target.value)}
+                        className={inputClass}
+                    >
+                        <option value="">
+                            Selecione um cliente
+                        </option>
+
+                        {clients.map(client => (
+                            <option
+                                key={client.id}
+                                value={client.id}
+                            >
+                                {client.name}
+                            </option>
+                        ))}
+                    </select>
+
                     <input
                         type="text"
-                        placeholder="Aparelho (ex: Samsung S20)"
+                        placeholder="Aparelho"
                         value={device}
                         onChange={(e) => setDevice(e.target.value)}
                         className={inputClass}
@@ -59,8 +74,8 @@ export function NewServiceForm({ addService }: NewServiceFormProps) {
                     <input
                         type="text"
                         placeholder="Defeito relatado"
-                        value={defect}
-                        onChange={(e) => setDefect(e.target.value)}
+                        value={issue}
+                        onChange={(e) => setIssue(e.target.value)}
                         className={inputClass}
                         required
                     />
@@ -68,10 +83,10 @@ export function NewServiceForm({ addService }: NewServiceFormProps) {
                         value={status}
                         onChange={(e) => setStatus(e.target.value as ServiceOrderStatus)}
                         className={inputClass}
-                        >
-                        <option value="Aberto">Aberto</option>
-                        <option value="Em andamento">Em andamento</option>
-                        <option value="Finalizado">Finalizado</option>
+                    >
+                        <option value="open">Aberto</option>
+                        <option value="in_progress">Em andamento</option>
+                        <option value="done">Finalizado</option>
                     </select>
                 </div>
 
@@ -79,8 +94,10 @@ export function NewServiceForm({ addService }: NewServiceFormProps) {
                     <button
                         type="submit"
                         className="w-full md:w-auto px-8 py-3 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-semibold shadow-sm shadow-blue-200 transition-colors cursor-pointer"
-                        >
-                        Salvar Serviço
+                    >
+                        {isSubmitting
+                            ? "Salvando..."
+                            : "Salvar Serviço"}
                     </button>
                 </div>
             </form>
