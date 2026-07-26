@@ -4,8 +4,9 @@ import { Loading } from "../components/Loading";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { SummaryCards } from "../components/SummaryCards";
 
-import { api } from "../services/api";
 import type { ServiceOrder } from "../types";
+
+import { getAllServiceOrders } from '../services/serviceOrderService';
 
 export function DashboardPage() {
   const [services, setServices] = useState<ServiceOrder[]>([]);
@@ -13,10 +14,10 @@ export function DashboardPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    async function fetchServices() {
+    async function load() {
       try {
-        const response = await api.get<ServiceOrder[]>("/service-orders");
-        setServices(response.data);
+        const data = await getAllServiceOrders();
+        setServices(data);
       } catch (err) {
         console.error("Erro ao buscar OS:", err);
         setError("Não foi possível carregar os dados do dashboard.");
@@ -25,7 +26,7 @@ export function DashboardPage() {
       }
     }
 
-    fetchServices();
+    load();
   }, []);
 
   return (
