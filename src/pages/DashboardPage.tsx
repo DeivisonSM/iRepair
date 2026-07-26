@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Loading } from "../components/Loading";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { SummaryCards } from "../components/SummaryCards";
+import { StatusOverview } from "../components/StatusOverview";
 
 import type { ServiceOrder } from "../types";
 
@@ -41,7 +42,12 @@ export function DashboardPage() {
       ) : error ? (
         <ErrorMessage message={error} />
       ) : (
-        <SummaryCards services={services} />
+        <div className="space-y-6">
+          <SummaryCards services={services} />
+          <div className="max-w-2xl">
+            <StatusOverview services={services} />
+          </div>
+        </div>
       )}
     </section>
   );
