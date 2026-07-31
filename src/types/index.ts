@@ -1,3 +1,3 @@
 export * from './client';
 export * from './serviceOrder';
-export * from './filter';
+export * from './Filter';
