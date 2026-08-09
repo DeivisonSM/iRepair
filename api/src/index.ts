@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import { app } from './config/expressConfig';
 
 app.listen(3333, () => {
