@@ -15,29 +15,41 @@ export function Header() {
     }
 
     return (
-        <header className="p-8 flex flex-col gap-5 rounded-3xl bg-linear-to-r from-sky-900 to-sky-800 text-white shadow-lg">
-            <div>
-                <h1 className="text-4xl md:text-5xl font-extrabold tracking-wide">
-                    iRepair
-                </h1>
+        <header className="p-6 md:p-8 rounded-3xl bg-linear-to-r from-sky-900 to-sky-800 text-white shadow-lg">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                {/* Identidade do sistema */}
+                <div>
+                    <h1 className="text-4xl md:text-5xl font-extrabold tracking-wide">
+                        iRepair
+                    </h1>
 
-                <p className="mt-2 text-lg font-medium text-sky-200">
-                    Dashboard de Ordens de Serviço
-                </p>
-            </div>
+                    <p className="mt-2 text-lg font-medium text-sky-200">
+                        Dashboard de Ordens de Serviço
+                    </p>
+                </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-sky-700">
-                <span className="text-sm text-sky-100">
-                    {user?.email}
-                </span>
+                {/* Usuário + Logout */}
+                <div className="flex items-center gap-4">
+                    <div className="text-right">
+                        <p className="text-xs font-medium uppercase tracking-wide text-sky-300">
+                            Usuário autenticado
+                        </p>
 
-                <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-semibold transition-colors cursor-pointer"
-                >
-                    Sair
-                </button>
+                        <p className="mt-1 text-sm font-semibold text-white">
+                            {user?.email}
+                        </p>
+                    </div>
+
+                    <div className="h-10 w-px bg-sky-700" />
+
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                        Sair
+                    </button>
+                </div>
             </div>
         </header>
     );
