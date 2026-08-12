@@ -29,7 +29,7 @@ export function ServiceList({ services, clients, onDelete, onStatusChange }: Ser
                         <ServiceCard
                             key={service.id}
                             service={service}
-                            clientName={getClientName(service.client_id)}
+                            clientName={getClientName(service.clientId)}
                             onDelete={onDelete}
                             onStatusChange={onStatusChange}
                         />
