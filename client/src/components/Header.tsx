@@ -17,7 +17,6 @@ export function Header() {
     return (
         <header className="p-6 md:p-8 rounded-3xl bg-linear-to-r from-sky-900 to-sky-800 text-white shadow-lg">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                {/* Identidade do sistema */}
                 <div>
                     <h1 className="text-4xl md:text-5xl font-extrabold tracking-wide">
                         iRepair
@@ -28,7 +27,6 @@ export function Header() {
                     </p>
                 </div>
 
-                {/* Usuário + Logout */}
                 <div className="flex items-center gap-4">
                     <div className="text-right">
                         <p className="text-xs font-medium uppercase tracking-wide text-sky-300">
