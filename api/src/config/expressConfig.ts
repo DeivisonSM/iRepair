@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import clientsRoutes from "../domains/clients/clients.routes";
 
 import authRoutes from "../domains/auth/auth.routes";
 
@@ -13,6 +14,7 @@ app.use(cors({
 
 app.use(express.json());
 app.use(cookieParser());
+app.use("/clients", clientsRoutes);
 
 app.use("/auth", authRoutes);
 
