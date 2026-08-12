@@ -1,6 +1,7 @@
 # .gitignore (raiz)
 node_modules/
 dist/
+generated/
 .env
 .env.local
 .env.*.local
