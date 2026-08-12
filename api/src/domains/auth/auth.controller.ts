@@ -71,6 +71,18 @@ class AuthController {
             message: "Logout realizado com sucesso."
         });
     }
+
+    async me(req: Request, res: Response) {
+        if (!req.user) {
+            return res.status(401).json({
+                message: "Não autenticado."
+            });
+        }
+
+        return res.status(200).json({
+            usuario: req.user
+        });
+    }
 }
 
 export const authController = new AuthController();
