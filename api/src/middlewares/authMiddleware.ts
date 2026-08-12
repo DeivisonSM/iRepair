@@ -1,31 +1,32 @@
-import type { NextFunction, Request, Response } from "express";
-import { verifyToken } from "../utils/token";
+import { Request, Response, NextFunction } from "express";
+
+import { verifyAccessToken } from "../utils/token";
 
 export function authMiddleware(
     req: Request,
     res: Response,
-    next: NextFunction
+    next: NextFunction,
 ) {
+    const token = req.cookies?.accessToken;
+
+    if (!token) {
+        return res.status(401).json({
+            error: "Access token não fornecido",
+        });
+    }
+
     try {
-        const token = req.cookies.token;
-
-        if (!token) {
-            return res.status(401).json({
-                message: "Não autenticado."
-            });
-        }
-
-        const payload = verifyToken(token);
+        const payload = verifyAccessToken(token);
 
         req.user = {
             id: payload.id,
-            email: payload.email
+            email: payload.email,
         };
 
-        next();
+        return next();
     } catch {
         return res.status(401).json({
-            message: "Token inválido ou expirado."
+            error: "Access token inválido ou expirado",
         });
     }
 }

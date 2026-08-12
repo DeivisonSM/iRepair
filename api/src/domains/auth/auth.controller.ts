@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 
 import { authService } from "./auth.service";
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../../utils/token";
 
 class AuthController {
     async register(req: Request, res: Response) {
@@ -47,11 +48,28 @@ class AuthController {
                 });
             }
 
-            res.cookie("token", resultado.token, {
+            const accessToken = generateAccessToken({
+                id: resultado.usuario.id,
+                email: resultado.usuario.email
+            });
+
+            const refreshToken = generateRefreshToken({
+                id: resultado.usuario.id,
+                email: resultado.usuario.email
+            });
+
+            res.cookie("accessToken", accessToken, {
                 httpOnly: true,
                 secure: false,
                 sameSite: "lax",
-                maxAge: 60 * 60 * 1000
+                maxAge: 15 * 60 * 1000
+            });
+
+            res.cookie("refreshToken", refreshToken, {
+                httpOnly: true,
+                secure: false,
+                sameSite: "lax",
+                maxAge: 7 * 24 * 60 * 60 * 1000
             });
 
             return res.status(200).json({
@@ -64,8 +82,43 @@ class AuthController {
         }
     }
 
+    async refresh(req: Request, res: Response) {
+        try {
+            const refreshToken = req.cookies?.refreshToken;
+
+            if (!refreshToken) {
+                return res.status(401).json({
+                    message: "Refresh token não fornecido."
+                });
+            }
+
+            const payload = verifyRefreshToken(refreshToken);
+
+            const accessToken = generateAccessToken({
+                id: payload.id,
+                email: payload.email
+            });
+
+            res.cookie("accessToken", accessToken, {
+                httpOnly: true,
+                secure: false,
+                sameSite: "lax",
+                maxAge: 15 * 60 * 1000
+            });
+
+            return res.status(200).json({
+                message: "Access token renovado com sucesso."
+            });
+        } catch {
+            return res.status(401).json({
+                message: "Refresh token inválido ou expirado."
+            });
+        }
+    }
+
     async logout(req: Request, res: Response) {
-        res.clearCookie("token");
+        res.clearCookie("accessToken");
+        res.clearCookie("refreshToken");
 
         return res.status(200).json({
             message: "Logout realizado com sucesso."

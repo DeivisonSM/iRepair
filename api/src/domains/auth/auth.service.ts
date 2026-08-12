@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 
 import { prisma } from "../../config/prismaClient";
-import { generateToken } from "../../utils/token";
+import { generateAccessToken, generateRefreshToken } from "../../utils/token";
 
 const SALT_ROUNDS = 10;
 
@@ -54,17 +54,23 @@ class AuthService {
             return null;
         }
 
-        const token = generateToken({
+        const accessToken = generateAccessToken({
             id: usuario.id,
-            email: usuario.email
+            email: usuario.email,
+        });
+
+        const refreshToken = generateRefreshToken({
+            id: usuario.id,
+            email: usuario.email,
         });
 
         return {
-            token,
             usuario: {
                 id: usuario.id,
-                email: usuario.email
-            }
+                email: usuario.email,
+            },
+            accessToken,
+            refreshToken,
         };
     }
 }
